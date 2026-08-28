@@ -206,6 +206,23 @@
     display: grid;
   }
 
+  .source-search-heading {
+    display: grid;
+  }
+
+  .source-safety-badge {
+    justify-self: start;
+  }
+
+  .source-search-help {
+    margin-left: 0;
+  }
+
+  .source-results {
+    grid-template-columns: 1fr;
+    max-height: 680px;
+  }
+
   .panel-heading h2 {
     font-size: 1.65rem;
   }
@@ -258,6 +275,37 @@
 }
 
 @media (max-width: 480px) {
+  .source-search-form {
+    grid-template-columns: 1fr;
+  }
+
+  .source-search-form .button {
+    width: 100%;
+  }
+
+  .source-card {
+    grid-template-columns: 58px 1fr;
+    padding: 11px;
+  }
+
+  .source-cover {
+    width: 58px;
+    height: 82px;
+  }
+
+  .material-separator {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+
+  .material-separator span {
+    display: none;
+  }
+
+  .quiz-score {
+    align-items: stretch;
+    flex-direction: column;
+  }
   .brand {
     width: 155px;
   }

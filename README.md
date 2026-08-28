@@ -4,7 +4,21 @@ Mirror Learning es un asistente de estudio frontend construido con React, Vite y
 
 ## Estado actual
 
-Esta versión implementa la identidad visual, navegación, seis idiomas, roles simulados y un sistema de modales accesibles. La integración de Inteligencia Artificial, los quizzes funcionales y las herramientas administrativas avanzadas se desarrollarán en etapas posteriores.
+Esta versión implementa la identidad visual, navegación, seis idiomas, roles simulados, un sistema de modales accesibles y herramientas de IA para resumir, explicar, generar preguntas y crear quizzes interactivos.
+
+## Fuentes abiertas
+
+El área de estudio incluye una búsqueda unificada de libros y artículos:
+
+- Open Library para datos bibliográficos, autores, portadas y descripciones disponibles.
+- Wikipedia para introducciones enciclopédicas con enlace a la fuente original.
+- Project Gutenberg para libros de dominio público; Gutendex permite consultar su catálogo desde el navegador.
+
+Cada resultado conserva la atribución y el enlace original. Mirror Learning solo incorpora texto disponible mediante estas fuentes abiertas; no intenta descargar obras protegidas desde servicios no autorizados. Si una fuente solo ofrece una ficha bibliográfica, el usuario puede abrirla y añadir únicamente un fragmento que tenga permiso de utilizar.
+
+## Inteligencia Artificial
+
+La integración utiliza Puter.js directamente desde el frontend. No se almacena ni expone una API key privada. Puter puede solicitar al usuario autorización o inicio de sesión para procesar una solicitud, porque el consumo de IA se administra mediante su modelo de pago por usuario.
 
 ## Ejecutar el proyecto
 
@@ -17,6 +31,13 @@ npm run dev
 
 ```bash
 npm run build
+```
+
+## Comprobar el código
+
+```bash
+npm run lint
+npm test
 ```
 
 ## Autenticación académica

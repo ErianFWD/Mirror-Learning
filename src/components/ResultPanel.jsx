@@ -1,4 +1,6 @@
 import { useState } from "react";
+import LoadingState from "./LoadingState";
+import QuizSession from "./QuizSession";
 
 export default function ResultPanel({
   title,
@@ -8,6 +10,11 @@ export default function ResultPanel({
   clearLabel,
   copyLabel,
   copiedLabel,
+  isLoading,
+  loadingLabel,
+  error,
+  errorTitle,
+  quizLabels,
   onClear,
 }) {
   const [copied, setCopied] = useState(false);
@@ -32,11 +39,23 @@ export default function ResultPanel({
         </div>
       </div>
 
-      {result ? (
+      {isLoading ? (
+        <LoadingState label={loadingLabel} />
+      ) : error ? (
+        <div className="ai-error-state" role="alert">
+          <span className="empty-rule" aria-hidden="true" />
+          <h3>{errorTitle}</h3>
+          <p>{error}</p>
+        </div>
+      ) : result ? (
         <div className="result-content">
           <span className="result-action-label">{result.actionLabel}</span>
           <h3>{result.title}</h3>
-          <p>{result.text}</p>
+          {result.quiz ? (
+            <QuizSession quiz={result.quiz} labels={quizLabels} />
+          ) : (
+            <p className="generated-text">{result.text}</p>
+          )}
           <div className="result-actions">
             <button className="button button-secondary" type="button" onClick={copyResult}>
               {copied ? copiedLabel : copyLabel}

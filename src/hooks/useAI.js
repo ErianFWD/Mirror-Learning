@@ -1,5 +1,7 @@
 import { useState } from "react";
 import { requestAI } from "../services/aiService";
+import { buildStudyPrompt } from "../utils/prompts";
+import { parseQuizResponse } from "../utils/quiz";
 
 export const useAI = () => {
   const [data, setData] = useState(null);
@@ -10,10 +12,15 @@ export const useAI = () => {
     setIsLoading(true);
     setError(null);
     try {
-      const response = await requestAI(request);
-      setData(response);
-      return response;
+      const messages = buildStudyPrompt(request);
+      const response = await requestAI({ messages });
+      const data = request.action === "quiz" ? parseQuizResponse(response) : response;
+      setData(data);
+      return data;
     } catch (requestError) {
+      if (request.action === "quiz" && !requestError.code) {
+        requestError.code = "INVALID_QUIZ_RESPONSE";
+      }
       setError(requestError);
       return null;
     } finally {
